@@ -11,7 +11,7 @@ return(
 <Routes>
 <Route path="/" element={<Home/>}/>
 <Route path="/login" element={<Login/>}/>
-<Route path="/addemploye" element={<Addemploye/>}/> 
+<Route path="/add-employee" element={<Addemploye/>}/> 
 </Routes>
 </div>
 )

@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "../styles/Addemploye.css";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
+
 function Addemploye() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -23,7 +25,7 @@ function Addemploye() {
 
     try {
       // Replace the URL and port with your Express backend endpoint
-      const response = await fetch("http://localhost:4000/add-employee", {
+      const response = await fetch(`${API_URL}/add-employee`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

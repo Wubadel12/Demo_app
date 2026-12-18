@@ -1,7 +1,6 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "../styles/Addemploye.css";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 function Addemploye() {
   const [firstName, setFirstName] = useState("");
@@ -24,8 +23,7 @@ function Addemploye() {
     };
 
     try {
-      // Replace the URL and port with your Express backend endpoint
-      const response = await fetch(`${API_URL}/add-employee`, {
+      const response = await fetch("http://localhost:4000/add-employee", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -44,7 +42,6 @@ function Addemploye() {
         message: data.message || "Employee added successfully!",
       });
 
-      // Clear the form after a successful save
       setFirstName("");
       setLastName("");
       setEmail("");
@@ -61,6 +58,10 @@ function Addemploye() {
 
   return (
     <div className="add-employee">
+      <Link to="/home" className="back-link">
+        ← Back to Home
+      </Link>
+
       <h1>Add employee</h1>
 
       {status.message && (

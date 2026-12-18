@@ -1,7 +1,6 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/Login.css";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -9,14 +8,15 @@ function Login() {
   const [status, setStatus] = useState({ type: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const navigate = useNavigate();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus({ type: "", message: "" });
     setIsSubmitting(true);
 
     try {
-      // Replace with your Express login endpoint
-      const response = await fetch(`${API_URL}/login`, {
+      const response = await fetch("http://localhost:4000/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -30,18 +30,15 @@ function Login() {
         throw new Error(data.message || "Invalid email or password.");
       }
 
-      // Save auth token if your backend returns one
+      // Works whether your backend returns a JWT token or just a success status
       if (data.token) {
         localStorage.setItem("token", data.token);
+      } else {
+        localStorage.setItem("isLoggedIn", "true");
       }
 
-      setStatus({
-        type: "success",
-        message: data.message || "Login successful!",
-      });
-
-      setEmail("");
-      setPassword("");
+      // Redirect to Home page after successful login
+      navigate("/home");
     } catch (error) {
       setStatus({
         type: "error",

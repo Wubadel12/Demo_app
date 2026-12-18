@@ -7,6 +7,7 @@ function Home() {
 
   const handleLogout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("isLoggedIn");
     navigate("/login");
   };
 
@@ -14,12 +15,12 @@ function Home() {
     <div className="home-page">
       <header className="home-header">
         <div className="home-header-inner">
-          <Link to="/" className="home-brand">
+          <Link to="/home" className="home-brand">
             Dashboard
           </Link>
 
           <nav className="home-nav">
-            <Link to="/" className="nav-link active">
+            <Link to="/home" className="nav-link active">
               Home
             </Link>
             <Link to="/add-employee" className="nav-link">

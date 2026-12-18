@@ -103,3 +103,15 @@
   color: #991b1b;
   border: 1px solid #fecaca;
 }
+.add-employee .back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.add-employee .back-link:hover {
+  text-decoration: underline;
+}

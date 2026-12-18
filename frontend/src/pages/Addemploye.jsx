@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../services/api";
 import "../styles/Addemploye.css";
 
 function Addemploye() {
@@ -23,13 +24,7 @@ function Addemploye() {
     };
 
     try {
-      const response = await fetch("http://localhost:4000/add-employee", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(employeeData),
-      });
+      const response = await api.post("/add-employee", employeeData);
 
       const data = await response.json().catch(() => ({}));
 

@@ -9,7 +9,17 @@ const app = express();
 
 // Parse incoming JSON request bodies
 app.use(express.json());
-const allowedOrigins = [process.env.FRONTEND_URL, 'http://localhost:5173'].filter(Boolean);
+const configuredFrontendOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+const allowedOrigins = [
+  ...new Set([
+    ...configuredFrontendOrigins,
+    'https://frontend-wmybyl.vercel.app',
+    'http://localhost:5173',
+  ]),
+];
 app.use(cors({ origin: allowedOrigins }));
 
 const pool = new Pool({
